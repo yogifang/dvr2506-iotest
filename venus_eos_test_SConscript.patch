@@ -1,0 +1,16 @@
+--- /tmp/SConscript.base	2026-03-04 10:56:12
++++ /tmp/SConscript.dvr	2026-03-04 10:56:12
+@@ -18,9 +18,12 @@
+ if GetDepend('LOMBO_TEST_SPI_NOR'):
+ 	src += ['spi_nor_test.c']
+ if GetDepend('LOMBO_TEST_GPIO'):
+-	src += ['pinctrl_test.c']
++	src += ['pinctrl_test.c', '../../../../../../dvr2506/rtthread/sa226_gpio_test.c']
+ if GetDepend('LOMBO_TEST_UART'):
+ 	src += ['uart_test.c']
++
++# Project-specific IO tests
++src += ['../../../../../../dvr2506/rtthread/dvr2506_iotest.c']
+ if GetDepend('LOMBO_TEST_CFG'):
+ 	src += ['config_test.c']
+ if GetDepend('LOMBO_TEST_PWM'):
